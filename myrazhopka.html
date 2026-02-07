@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+
+<style>
+:root{
+  --bg1:#f7b6c6;
+  --bg2:#f3a6d7;
+  --card:#ffffff;
+  --yes:#e53b6a;
+  --no:#e9e9ee;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  height:100dvh;              
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  font-family:system-ui, Arial;
+  overflow:hidden;
+  padding:18px;               
+}
+
+
+.romantic-bg{
+  position:fixed;
+  inset:-40px;              
+  overflow:hidden;
+  z-index:0;
+  filter: blur(70px);
+  opacity:.7;
+  pointer-events:none;
+}
+.romantic-bg span{
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  animation: float 18s infinite linear;
+}
+.romantic-bg span:nth-child(1){ background:#ff5fa2; left:10%; top:20%; animation-duration:22s; }
+.romantic-bg span:nth-child(2){ background:#ff8cc8; left:70%; top:10%; animation-duration:26s; }
+.romantic-bg span:nth-child(3){ background:#ff6bb5; left:50%; top:70%; animation-duration:24s; }
+.romantic-bg span:nth-child(4){ background:#ffa3d6; left:20%; top:75%; animation-duration:30s; }
+
+@keyframes float{
+  0%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(80px,-60px) scale(1.25); }
+  100%{ transform:translate(0,0) scale(1); }
+}
+
+
+.card{
+  position:relative;
+  z-index:2;
+  width:min(900px, 100%);
+  height:min(520px, calc(100dvh - 36px));
+  background:white;
+  border-radius:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.inner{
+  text-align:center;
+  width:100%;
+  height:100%;
+  position:relative;
+  padding:18px;
+}
+
+.sticker{
+  width:110px;
+  height:110px;
+  border-radius:22px;
+  overflow:hidden;
+  margin:12px auto 8px;
+  background:rgba(0,0,0,.03);
+}
+.sticker img{width:100%;height:100%;object-fit:cover;}
+
+h1{
+  font-size:clamp(20px,2.6vw,38px);
+  font-weight:800;
+  margin:10px 12px;
+  line-height:1.15;
+}
+#name{color:#e53b6a;}
+
+
+.playground{
+  position:relative;
+  width:100%;
+  height:60%;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:800;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#yes{
+  position:absolute;
+  left:50%;
+  top:42%;
+  transform:translate(-50%,-50%);
+  background:var(--yes);
+  color:white;
+  padding:22px 70px;
+  font-size:28px;
+  box-shadow:0 14px 30px rgba(229,59,106,.35);
+  transition:transform .2s;
+}
+
+#no{
+  position:absolute;
+  left:74%;
+  top:46%;
+  transform:translate(-50%,-50%);
+  background:var(--no);
+  padding:12px 22px;
+  font-size:16px;
+  box-shadow:0 10px 18px rgba(0,0,0,.08);
+}
+
+.celebration{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:rgba(0,0,0,.85);
+  color:white;
+  z-index:50;
+  padding:18px;
+}
+.celebration img{
+  width:min(380px,80vw);
+  border-radius:18px;
+}
+
+.nope{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  display:none;
+  background:white;
+  padding:10px 14px;
+  border-radius:16px;
+  box-shadow:0 18px 60px rgba(0,0,0,.25);
+  z-index:60;
+  align-items:center;
+  gap:12px;
+  max-width:min(520px, 92vw);
+}
+.nope img{width:120px;border-radius:10px;}
+.nope.show{display:flex;}
+
+
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+  pointer-events:none;
+  z-index:45;
+}
+@keyframes fall{
+  to{transform:translateY(110dvh) rotate(360deg);opacity:0;}
+}
+
+
+@media (max-width: 520px){
+  body{ padding:14px; }
+
+  .romantic-bg{ filter: blur(60px); opacity:.65; }
+
+  .card{
+    height: calc(100dvh - 28px);
+    border-radius:18px;
+  }
+
+  .inner{ padding:16px; }
+
+  .sticker{
+    width:92px;
+    height:92px;
+    border-radius:18px;
+    margin-top:10px;
+  }
+
+  h1{
+    font-size: clamp(18px, 5.3vw, 26px);
+    margin:10px 8px;
+  }
+
+  .playground{ height:62%; }
+
+  #yes{
+    padding:18px 52px;
+    font-size:22px;
+    top:44%;
+  }
+
+  #no{
+    padding:10px 18px;
+    font-size:15px;
+    left:78%;
+    top:48%;
+  }
+
+  .nope img{ width:105px; }
+}
+
+
+@media (max-width: 360px){
+  #yes{ padding:16px 44px; font-size:20px; }
+  h1{ font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="romantic-bg">
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="card">
+  <div class="inner">
+
+    <div class="sticker">
+      <img src="panda.gif" alt="panda">
+    </div>
+
+    <h1><span id="name">Myros</span>, will you be my valentine? :)</h1>
+
+    <div class="playground" id="playground">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>💘 YAAAY!!! 💘</h2>
+  <img src="badudu.gif" alt="yay">
+</div>
+
+<div class="nope" id="nopeBox">
+  <img src="nope.gif" alt="nope">
+  <div>You can't cheat fate, girlie.</div>
+</div>
+
+<audio id="loveMusic" src="music.mp3" preload="auto"></audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn  = document.getElementById("no");
+const celebration = document.getElementById("celebration");
+const nopeBox = document.getElementById("nopeBox");
+const music = document.getElementById("loveMusic");
+const playground = document.getElementById("playground");
+
+let scale = 1;
+let heartsStarted = false;
+
+function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+function growYes(){
+  scale = clamp(scale + 0.08, 1, 2.2);
+  yesBtn.style.transform = `translate(-50%,-50%) scale(${scale})`;
+}
+
+function moveNo(){
+  const area = playground.getBoundingClientRect();
+  const btn  = noBtn.getBoundingClientRect();
+
+
+  const pad = 10;
+
+  const maxX = area.width  - btn.width  - pad;
+  const maxY = area.height - btn.height - pad;
+
+  const x = pad + Math.random() * Math.max(1, maxX);
+  const y = pad + Math.random() * Math.max(1, maxY);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top  = y + "px";
+  noBtn.style.transform = "translate(0,0)";
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = (Math.random() * 100) + "vw";
+  heart.style.fontSize = (14 + Math.random()*26) + "px";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(), 6500);
+}
+
+function startHearts(){
+  if (heartsStarted) return;
+  heartsStarted = true;
+  setInterval(createHeart, 180);
+}
+
+
+noBtn.addEventListener("mouseenter", ()=>{ moveNo(); growYes(); });
+
+noBtn.addEventListener("touchstart", (e)=>{
+  e.preventDefault();
+  moveNo();
+  growYes();
+}, {passive:false});
+
+
+noBtn.addEventListener("click", (e)=>{
+  e.preventDefault();
+  nopeBox.classList.add("show");
+  setTimeout(()=>nopeBox.classList.remove("show"), 1500);
+  moveNo();
+  growYes();
+});
+
+
+yesBtn.addEventListener("click", ()=>{
+  celebration.style.display = "flex";
+  music.volume = 0.6;
+  music.play().catch(()=>{});
+  startHearts();
+});
+
+
+window.addEventListener("resize", ()=> {
+
+  moveNo();
+});
+</script>
+
+</body>
+</html>
